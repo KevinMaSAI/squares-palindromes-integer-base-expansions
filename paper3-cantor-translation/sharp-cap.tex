@@ -1,0 +1,93 @@
+\section{A sharp bound when the Cantor point may vary}\label{sec:sharp-cap}
+
+Theorem~\ref{thm:cantor} chooses a single translation before the Cantor
+point is specified. Here we fix the translation first and allow the
+choice of point to depend on it. The resulting bound is optimal.
+
+\begin{theorem}\label{thm:sharp-cap}
+For every real number $\tau$ there is a point $x\in C_3$ such that the
+canonical ternary fractional expansion of $x+\tau$ contains no
+palindromic factor of length greater than $4$. If $\tau$ is rational,
+$x$ can be chosen rational. The bound $4$ cannot be decreased:
+for $\tau=3^{-13}$, every $x\in C_3$ gives a palindromic factor of
+length $4$ or $5$ among the first $13$ fractional digits.
+\end{theorem}
+
+\begin{proof}
+Write $(u_i)_{i\ge1}$ for the canonical ternary digits of $\{\tau\}$.
+Let $a_i\in\{0,2\}$ be the input digit, $y_i\in\{0,1,2\}$ the output
+digit, and $c_i\in\{0,1\}$ the carry into column $i$ from the right.
+The column equation is
+\[
+ a_i+u_i+c_i=y_i+3c_{i-1}.
+\]
+We forbid output factors of lengths $5$ and $6$. This suffices because
+every longer palindrome can be trimmed centrally to one of these
+two lengths.
+
+Read the fixed digits $u_i$ from left to right. The state after a
+prefix of length $i$ is $(c_i,w)$, where $w$ is the suffix of the
+output prefix of length $\min(i,5)$. Initially both states
+$(0,\emptyset)$ and $(1,\emptyset)$ are allowed. On reading the next
+shift digit $u$, a state $(c,w)$ can move using an output digit $y$
+and a new carry $c'$ if
+\[
+ 3c+y-u-c'\in\{0,2\}
+\]
+and $wy$ does not end in a palindrome of length $5$ or $6$. The
+target stores $c'$ and the last at most five digits of $wy$. Induction
+on prefix length shows that taking the union of all such targets
+gives exactly the states of admissible finite column histories.
+
+The finite check in the accompanying \texttt{universal-cap-four.js}
+traverses the reachable sets of states from the initial set. For
+each set it computes the three target sets, one per shift digit,
+by the rule above. The numbers of new sets at depths $1$ through $8$
+are
+\[
+ 3,\ 9,\ 27,\ 81,\ 243,\ 336,\ 510,\ 0.
+\]
+In total this checks $3{,}630$ transitions from $1{,}210$ sets,
+including the initial set, with no empty target. Thus for every
+prefix of the given shift there is an admissible finite history.
+The tree of whole histories is finitely branching, so K\"onig's
+lemma gives an infinite history. Multiplying the column equation
+by $3^{-i}$ and summing through $n$ gives
+\[
+ \sum_{i=1}^n (a_i+u_i-y_i)3^{-i}=c_0-c_n3^{-n}.
+\]
+In the limit $x=\sum_{i\ge1}a_i3^{-i}$ belongs to $C_3$, and
+$x+\{\tau\}=c_0+\sum_{i\ge1}y_i3^{-i}$. The output cannot end in an
+infinite string of twos or zeros, since either would contain a
+palindrome of length $5$. It therefore represents the canonical
+fractional part.
+
+For rational $\tau$, the shift digits are eventually periodic.
+After the start of the periodic tail, add the shift phase to each
+state of the infinite history. Some state and phase recur. Repeating
+the intervening transitions, keeping their input and output digit
+labels, gives an eventually periodic input and hence a rational
+choice of $x$.
+
+For sharpness, the first $13$ shift digits of $3^{-13}$ have
+integer value $1$. Let $A$ be the value of the first $13$ digits of
+any $\{0,2\}$ representation of $x$. The sum of the two fractional
+tails beyond this block contributes a carry in $\{0,1\}$ because
+the shift tail is zero. The first $13$ canonical fractional digits
+of $x+3^{-13}$ have block value
+\[
+ (A+1+c)\bmod 3^{13},\qquad c\in\{0,1\},
+\]
+with leading zeros included. The script separately enumerates the
+$2^{13}$ possible values of $A$ and both carries by direct integer
+addition. None of the resulting blocks avoids both lengths $4$
+and $5$.
+\end{proof}
+
+\begin{remark}
+For $\tau=0$ this is a problem about binary words after relabeling
+the two Cantor digits. For background on bounded palindromes in
+binary words and finite-automaton methods, see \cite{FZ,FS}. The
+carry computation in Theorem~\ref{thm:sharp-cap} addresses an
+arbitrary prescribed ternary shift.
+\end{remark}

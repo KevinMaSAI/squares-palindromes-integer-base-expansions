@@ -1,5 +1,6 @@
 \documentclass[11pt,reqno,a4paper]{amsart}
 \usepackage[T1]{fontenc}
+\usepackage[nomath]{lmodern}
 \usepackage{amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
 \allowdisplaybreaks[2]
@@ -29,8 +30,6 @@
 \title[A rational translation of the middle-third Cantor set]
 {A rational translation bounding palindromes on the middle-third Cantor set}
 \newsavebox{\affilbox}
-\address{School of Artificial Intelligence, Shanghai Jiao Tong University, Shanghai, China}
-\email{mqyqwerty@sjtu.edu.cn}
 \date{}
 \subjclass[2020]{11J68, 11J83, 68R15}
 \keywords{Middle-third Cantor set, algebraic irrationals, ternary expansions, palindromes, rational translations, Mahler's problem}
@@ -48,7 +47,7 @@
 \author[Qiyuan Ma]{Qiyuan Ma\\[6pt]\protect\usebox{\affilbox}}
 
 \begin{abstract}
-Let $C_3$ be the middle-third Cantor set. We construct a single rational number $\tau$ such that, for every irrational $x\in C_3$, the ternary expansion of $x+\tau$ has palindrome length at most $145$. A direct construction, which does not rely on a finite search, gives the weaker bound $847$. Consequently, if every real algebraic irrational has ternary palindromes of unbounded length, then $C_3$ contains no algebraic irrational. The latter assertion is Mahler's problem, which remains open. We also record a circle-return criterion for the occurrence of a square, and a brief entropy remark: a base-$b$ expansion whose factor entropy is strictly less than $\tfrac12\log b$ admits a rational translation with bounded palindromes. The two unbounded-length questions in Bugeaud's Problem~10.42 remain open, as does the existence of an algebraic irrational in $C_3$.
+Let $C_3$ be the middle-third Cantor set. We construct a single rational number $\tau$ such that, for every irrational $x\in C_3$, the ternary expansion of $x+\tau$ has palindrome length at most $145$. A direct construction, which does not rely on a finite search, gives the weaker bound $847$. Consequently, if every real algebraic irrational has ternary palindromes of unbounded length, then $C_3$ contains no algebraic irrational. The latter assertion is Mahler's problem, which remains open. In the reverse quantifier order, we prove the sharp bound $4$: for every real shift there is a Cantor point whose translated ternary expansion has no longer palindrome. We also record a circle-return criterion for the occurrence of a square, and a brief entropy remark: a base-$b$ expansion whose factor entropy is strictly less than $\tfrac12\log b$ admits a rational translation with bounded palindromes. The two unbounded-length questions in Bugeaud's Problem~10.42 remain open, as does the existence of an algebraic irrational in $C_3$.
 \end{abstract}
 \maketitle
 
@@ -79,6 +78,7 @@ A closing remark observes that if a base-$b$ word has factor entropy strictly le
 Both unbounded-length questions of Problem~10.42 remain open, and so does Mahler's problem.
 
 \input{carry-results}
+\input{sharp-cap}
 
 \section*{Numbering correspondence}
 For ease of cross-reference, the following table records the numbering of the principal statements as they appeared in an unpublished extended account of related results dated 26~November~2026.
@@ -93,6 +93,7 @@ Theorem~\ref{thm:cantor} & Theorem~3.2 \\
 \end{tabular}
 \end{center}
 
+\enlargethispage{2\baselineskip}
 \begin{thebibliography}{99}
 \bibitem{AR}
 B. Adamczewski and N. Rampersad,
@@ -115,6 +116,18 @@ expos\'e 967, Ast\'erisque 317 (2008), 1--38.
 \href{https://www.numdam.org/book-part/AST_2008__317__1_0/}{Publication record}.
 \href{https://arxiv.org/pdf/0907.2098#page=8}{Theorem 3.3, printed p.~8}.
 
+
+\bibitem{FZ}
+G. Fici and L. Q. Zamboni,
+\emph{On the least number of palindromes contained in an infinite word},
+Theoret. Comput. Sci. 481 (2013), 1--8.
+\href{https://arxiv.org/abs/1301.3376}{Author version}.
+
+\bibitem{FS}
+L. Fleischer and J. Shallit,
+\emph{Words with few palindromes, revisited},
+J. Autom. Lang. Comb. 26 (2021), 221--253.
+\href{https://arxiv.org/abs/1911.12464}{Author version}.
 
 \end{thebibliography}
 
